@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonAppFinance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter;background:#0f0f0f;color:#fff}
+
+.hidden{display:none}
+
+button{cursor:pointer;border:none}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#4f46e5,#22d3ee);
+}
+
+.login{
+background:rgba(0,0,0,.6);
+padding:40px;
+border-radius:20px;
+text-align:center
+}
+
+.login input{
+padding:15px;
+border-radius:10px;
+border:none;
+margin-bottom:20px;
+width:250px
+}
+
+.login button{
+padding:15px 30px;
+border-radius:50px;
+font-weight:600
+}
+
+#main{
+padding:50px;
+text-align:center
+}
+
+.cards{
+display:flex;
+gap:30px;
+justify-content:center;
+flex-wrap:wrap
+}
+
+.card{
+background:#1f1f1f;
+padding:30px;
+border-radius:20px;
+width:280px;
+transition:.3s
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:#22d3ee;
+color:#000
+}
+
+.section{
+margin-top:40px;
+background:#111;
+padding:30px;
+border-radius:20px;
+max-width:800px;
+margin-left:auto;
+margin-right:auto
+}
+
+input,select{
+padding:12px;
+border-radius:8px;
+border:none;
+margin:10px
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="hero" id="loginPage">
+  <div class="login">
+    <h1>MonAppFinance</h1><br>
+    <input type="email" placeholder="Email" required><br>
+    <button onclick="login()">Se connecter</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+<h1>Tableau de bord</h1><br>
+
+<div class="cards">
+  <div class="card" onclick="showBuy()">Acheter des actions</div>
+  <div class="card" onclick="showSearch()">Chercher une action</div>
+  <div class="card" onclick="showPortfolio()">Mes actions</div>
+</div>
+
+<!-- ACHETER -->
+<div id="buy" class="section hidden">
+<h2>Type d’investissement</h2>
+<select id="term">
+  <option value="long">Long terme</option>
+  <option value="short">Court terme</option>
+</select>
+<button onclick="recommend()">Obtenir des recommandations</button>
+<div id="recommendations"></div>
+</div>
+
+<!-- CHERCHER -->
+<div id="search" class="section hidden">
+<h2>Rechercher une action</h2>
+<input id="stockName" placeholder="Ex: AAPL">
+<button onclick="searchStock()">Rechercher</button>
+<div id="stockInfo"></div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="portfolio" class="section hidden">
+<h2>Mes actions</h2>
+<input placeholder="Nom (ex: TSLA)">
+<input placeholder="Prix d'achat">
+<button onclick="analyze()">Analyser</button>
+<div id="analysis"></div>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+<h2>À propos</h2>
+<p>
+MonAppFinance est une plateforme d’aide à la décision financière conçue pour accompagner les investisseurs,
+débutants comme avancés. Elle analyse vos objectifs, étudie les tendances du marché et vous aide à prendre
+des décisions éclairées basées sur des données financières et des stratégies d’investissement modernes.
+</p>
+</div>
+
+</div>
+
+<script>
+function login(){
+document.getElementById("loginPage").style.display="none"
+document.getElementById("main").classList.remove("hidden")
+}
+
+function hideAll(){
+["buy","search","portfolio"].forEach(id=>{
+document.getElementById(id).classList.add("hidden")
+})
+}
+
+function showBuy(){hideAll();buy.classList.remove("hidden")}
+function showSearch(){hideAll();search.classList.remove("hidden")}
+function showPortfolio(){hideAll();portfolio.classList.remove("hidden")}
+
+function recommend(){
+const term=document.getElementById("term").value
+const stocks=term==="long"
+?["Apple","Microsoft","Google","Amazon","Nvidia","Meta","Visa","Tesla","ASML","Coca-Cola"]
+:["Tesla","Nvidia","AMD","Meta","Coinbase","Netflix","Palantir","Snap","Rivian","Roblox"]
+
+recommendations.innerHTML="<h3>Actions recommandées :</h3><ul>"+stocks.map(s=>"<li>"+s+"</li>").join("")+"</ul>"
+}
+
+function searchStock(){
+const name=stockName.value
+stockInfo.innerHTML=`
+<h3>${name}</h3>
+<p>Entreprise technologique internationale.</p>
+<p>Tendance actuelle : haussière</p>
+<p>Recommandation : Surveiller</p>`
+}
+
+function analyze(){
+analysis.innerHTML="<p>Analyse : conserver ou attendre une opportunité de vente.</p>"
+}
+</script>
+
+</body>
+</html>
